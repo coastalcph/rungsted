@@ -80,6 +80,8 @@ cdef class WeightVector:
     cdef update(self, int feat_i, double val):
         if feat_i < 0:
             raise ValueError("feature index is < 0")
+        if feat_i >= self.n:
+            raise ValueError("feature index is >= {}".format(self.n))
 
         val *= self.active[feat_i]
         if val == 0:
@@ -163,6 +165,8 @@ cdef class ScaledWeightVector(WeightVector):
         # cdef double orig_val = val
         if feat_i < 0:
             raise ValueError("feature index is < 0 (actual: {})".format(feat_i))
+        if feat_i >= self.n:
+            raise ValueError("feature index is >= {} (actual: {})".format(self.n, feat_i))
 
         if not self.active[feat_i]:
             return
