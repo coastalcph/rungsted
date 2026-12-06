@@ -114,7 +114,7 @@ cdef class Sequence(object):
             example_free(&e)
 
 
-cdef Dataset dataset_new(list quadratic_list, list ignore_list):
+cdef Dataset dataset_new(list quadratic_list, list ignore_list) except *:
     cdef:
         vector[string] quadratic
         int * ignore
@@ -126,7 +126,7 @@ cdef Dataset dataset_new(list quadratic_list, list ignore_list):
 
     # Initialize ignore
     for ns in ignore_list:
-        if not isinstance(ns, str) or len(ns) != 1:
+        if not isinstance(ns, str) or len(ns) != 1 or ord(ns) >= 256:
             raise ValueError("Invalid namespace to ignore: {}. Use one-character prefix of the namespace".format(ns))
         else:
             ignore[ord(ns)] = 1
